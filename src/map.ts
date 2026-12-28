@@ -98,7 +98,12 @@ export function pathForIds(ids: string[], proj: Proj, filterBbox?: BBox, largest
 
 export function pathForGeometry(geometry: any, proj: Proj): string {
   let d = "";
-  for (const [ring] of ringsOf(geometry)) d += ringToPath(ring, proj);
+  for (const [ring] of ringsOf(geometry)) {
+    const [cx, cy] = centroid(ring);
+    void cx;
+    if (cy < -60) continue; // Antarktika: buang agar peta dunia tidak terpotong aneh
+    d += ringToPath(ring, proj);
+  }
   return d;
 }
 

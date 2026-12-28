@@ -2,47 +2,67 @@
 
 ## Video perdana (arena/0cf5dc06-naysi, 28 Des 2026)
 - Topik: "Kalimantan Lebih Besar dari Jepang + Inggris Digabung?! #shorts"
-- Referensi gaya user: file Drive "Indonesia Lebih Lebar dari Amerika Serikat - Naysi"
-  (1440x2560, 87,5 dtk) — infografis peta 2D perbandingan luas. Gaya ditiru & diupgrade:
-  peta data nyata Natural Earth 50m, editorial krem/navy/merah, BUKAN neon.
-- VO: voice-01 (dipilih user pada audisi ulang ke-2; audisi ke-1 di-skip sistem =
-  voice-00 dan DIGANTI atas permintaan user agar mirip referensi: maskulin, conversational).
-  10 klip MP3 di public/vo/, diproses ke public/vo-final/ (atempo 0.88 + loudnorm).
-- Durasi VO mentah 138,6 dtk (terlalu cepat) -> tempo 0.88 + jeda 0,9 dtk/adegan
-  -> total 167,3 dtk (2:47) di komposisi 10035 frame @60fps. Selalu UKUR mp3 final
-  dengan mutagen sebelum mengunci timings.json — jangan menebak durasi TTS.
-- Angka terverifikasi: Jepang 377.930 km² (14.000+ pulau, Honshu ±1.300 km),
-  Inggris Raya/UK 242.495 km², gabungan 620.425 km² (cek: 377930+242495=620425),
-  Pulau Kalimantan 748.168 km² (Indonesia 73% + Malaysia + Brunei, 1 pulau 3 negara),
-  peringkat pulau: Greenland 2.166.086 > Nugini 785.753 > Kalimantan 748.168 (#3) >
-  Madagaskar 587.041 > Baffin 507.451.
+- Durasi: 167,25 dtk (2:47), 1080x1920 @60fps, AAC 192k, loudnorm -14 LUFS final.
+- Judul utama: "Kalimantan Lebih Besar dari Jepang + Inggris DIGABUNG?! #shorts"
+
+## GAYA VISUAL RESMI = gaya atlas referensi user (WAJIB ditiru persis)
+Sumber bedah: Drive "Indonesia Lebih Lebar dari Amerika Serikat - Naysi - 1440x2560 90fps.mp4"
+(87,5 dtk). Frame referensi di `ref-frames/` (13 frame) — baca ulang sebelum produksi baru.
+Konstitusi gaya (sudah diimplementasikan di src/Video.tsx v2):
+- Latar hitam sinematik radial. Header atas: `■ NAYSI` kiri, `@NAYSI-ID · ATLAS` kanan.
+- Satu "lembar atlas" kertas krem BESAR di tengah atas (~1080x1240+), lipatan vertikal tengah
+  + horizontal, tekstur bintik kertas, bayangan dalam lembut.
+- Di lembar: kicker sans oranye-terbakar `LEMBAR 0X · TOPIK`, judul serif Playfair Display 900
+  hitam dengan frasa kunci oranye #D8501E, garis ganda hitam di bawah judul, subjudul Latin
+  italic kelabu bila perlu ("Comparatio Vera Scalae").
+- Pelat peta biru pucat #A9C2CC-#BED3DB berbingkai dashed hitam-putih rapat; daratan krem
+  #EFE7D2 stroke abu; negara/pulau sorotan oranye terbakar; graticule tipis.
+- Label lautan serif italic huruf renggang kelabu-biru ("SAMUDRA PASIFIK", "OCEANUS ATLANTICUS").
+- Label kotak krem border hitam + leader line + titik dot hitam. Bar perbandingan arsir diagonal.
+  Counter serif tebal. Stempel miring oranye ("LEBIH BESAR!").
+- Caption karaoke DI BAWAH lembar di atas hitam: kata aktif amber #F6A21E glow, selesai putih krem,
+  upcoming abu #5A5E60. Plus Jakarta Sans 700.
+- Folio bawah: `01 — TOPIK` kiri + 8 bar progres halaman (bar aktif amber). Ini SATU-SATUNYA
+  progres yang boleh ada (progres durasi/halaman lain tetap dilarang).
+- 8 lembar mengikuti struktur referensi: 01 hook+`?`+tebakan komentar, 02 negara A, 03 negara B,
+  04 gabungan (bar arsir + sumbu angka), 05 reveal + overlay skala-sama, 06 persepsi peta dunia,
+  07 peringkat dunia, 08 penutup + form "BALASAN" + tombol "TULIS DI KOMENTAR".
+
+## VO & audio
+- VO: voice-01 (audisi ulang ke-2; voice-00 otomatis DITOLAK user, harus mirip referensi:
+  maskulin, conversational). 10 klip MP3 di public/vo/scene-01..10.mp3.
+- Durasi mentah 138,6 dtk -> atempo 0,88 + loudnorm per klip + intro 0,5 dtk + tail 0,9 dtk
+  + outroHold 2,0 dtk -> 167,75 dtk timeline, komposisi 10035 frame (VO_OFF=30).
+- Selalu UKUR mp3 final dengan mutagen sebelum mengunci timings.json — jangan menebak durasi TTS.
+- scripts/audio.py: timing VO, SFX prosedural organik (pop/tick/whoosh/slide/stamp/chime/riser/ding,
+  MP3 192k), musik loop Am7-Fmaj7-Cmaj7-G volume 0.10.
+- Pascaproses final: loudnorm dua-pass I=-14:TP=-1.5:LRA=11 (video dicopy, AAC 192k, faststart).
+
+## Angka terverifikasi (topik perdana)
+Jepang 377.930 km², Inggris Raya 242.495 km², gabungan 620.425 km² (377930+242495=620425),
+Pulau Kalimantan 748.168 km². Peringkat pulau dunia: Greenland 2.166.086 > Nugini 785.753 >
+Kalimantan 748.168 (#3) > Madagaskar 587.041 > Baffin 507.451.
 
 ## Keputusan teknis permanen
-- Remotion 4.0.422 + React 18.3.1 + TS 5.6.3 (WAJIB pin TS 5.x: TS 7 merusak
-  esbuild-loader Remotion). Renderer API memakai `browserExecutable`, bukan chromiumExecutable.
-- Browser di sandbox: @sparticuz/chromium (dari npm) + ekstrak al2023.tar.br ->
-  /tmp/al-libs/lib, set LD_LIBRARY_PATH (lihat scripts/render.mjs). Tanpa ini Chromium gagal.
-- Render: imageFormat jpeg, crf 16, concurrency 2 (2 core: 600 frame = ±62 dtk;
-  concurrency 1 = ±96 dtk). Full 10035 frame ±15 menit. RAM 3,9 GB aman di concurrency 2.
-- Font: @fontsource/plus-jakarta-sans (400/600/700/800) di-import di src/index.ts.
-- Peta: world-atlas countries-50m (detail bagus, 739 KB). Filter bbox per pulau wajib,
-  opsi `largest` untuk siluet pulau bersih tanpa speck pulau kecil di sekitarnya.
-- JANGAN lupakan dua bug yang sudah diperbaiki:
-  1. Pop dengan child absolute butuh mode `absolute` (inset 0), kalau tidak stamp/badge
-     hilang atau salah posisi karena transform menjadi containing block.
-  2. Poligon lintas dateline di peta dunia harus dipecah (lon jump >180 -> "M"),
-     kalau tidak ada garis raksasa menyebrangi seluruh peta.
-  3. land-110m: feature() mengembalikan FeatureCollection, ambil features[0].geometry.
+- Remotion 4.0.422 + React 18.3.1 + TS 5.6.3 (WAJIB pin TS 5.x: TS 7 merusak bundler Remotion).
+  Renderer API memakai `browserExecutable`, bukan chromiumExecutable.
+- Browser sandbox: @sparticuz/chromium (npm) + ekstrak al2023.tar.br -> /tmp/al-libs/lib,
+  LD_LIBRARY_PATH (lihat scripts/render.mjs). Tanpa ini Chromium gagal muat libnspr/libnss.
+- Render: imageFormat jpeg, crf 16, concurrency 2 (600 frame ±62 dtk; penuh 10035 frame ±15-20 mnt).
+- Font: @fontsource/plus-jakarta-sans (400/600/700/800) + @fontsource/playfair-display
+  (600 italic, 800, 900) di-import di src/index.ts.
+- Peta: world-atlas countries-50m. `src/map.ts`: ringToPath dateline-safe (lon jump >180 -> "M");
+  pathForIds(..., largest) untuk siluet pulau bersih; preset Borneo largest:true; Brunei ID "096";
+  ring Antarktika dibuang (avg lat < -60) agar peta dunia tidak terpotong aneh.
+- BUG yang sudah diperbaiki (jangan diulangi): (1) Pop child-absolute harus mode absolute,
+  (2) poligon dateline wajib dipecah, (3) land-110m feature() = FeatureCollection,
+  (4) label BoxLabel harus dihitung muat di dalam pelat (x clamp) — selalu QA still akhir tiap lembar.
 
-## Kualitas yang sudah dicapai (jangan turun)
-- 10 adegan sinkron frasa VO: hook equation, kartu tebakan, Jepang, Inggris,
-  gabungan, reveal Kalimantan + stamp, overlay skala sama (500 km true-scale),
-  peta dunia vs 1 pulau 3 negara, ranking 5 pulau, closing gelap + subscribe.
-- SFX prosedural organik (scripts/audio.py): pop/slide/whoosh/stamp/chime/riser/ding/tick,
-  MP3 192k. Musik loop Am7-Fmaj7-Cmaj7-G 16 dtk volume 0.10.
-- QA visual: render still tengah tiap adegan + frame akhir adegan kunci, periksa manual.
-  Loudness target akhir -14 LUFS (loudnorm pasca-render, stream video dicopy).
+## QA wajib sebelum render penuh
+- Render still pada fraksi akhir tiap beat/lembar (bukan hanya tengah), periksa manual:
+  label tidak terpotong tepi pelat, tidak bertumpuk, panel bawah tidak kosong saat beat-nya bicara.
+- Helper lembar: lembarStartFrame(li)/lembarDur(li) di src/Video.tsx; komposisi = timeline - 30 frame.
 
 ## Upload
 - Drive HANYA: video final MP4 + paket-youtube.txt (judul, deskripsi, hashtag, tag).
-- Judul utama terpilih: "Kalimantan Lebih Besar dari Jepang + Inggris DIGABUNG?! #shorts"
+- Ambil file referensi Drive HANYA via connector (download_file) — sandbox tidak bisa ke drive.google.com.

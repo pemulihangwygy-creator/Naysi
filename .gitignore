@@ -2,3 +2,6 @@ node_modules/
 out/
 .DS_Store
 *.log
+
+google_drive/
+/naysi-kalimantan-1080x1920-60fps.mp4
