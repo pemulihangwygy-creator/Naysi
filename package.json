@@ -1,0 +1,45 @@
+{
+  "name": "naysi",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "audio": "python3 scripts/audio.py",
+    "typecheck": "tsc --noEmit",
+    "stills": "node scripts/render.mjs stills",
+    "render": "CONC=2 node scripts/render.mjs full out/render-master.mp4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pemulihangwygy-creator/Naysi.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/pemulihangwygy-creator/Naysi/issues"
+  },
+  "homepage": "https://github.com/pemulihangwygy-creator/Naysi#readme",
+  "dependencies": {
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@ffprobe-installer/ffprobe": "^2.1.2",
+    "@fontsource/plus-jakarta-sans": "^6.0.1",
+    "@remotion/bundler": "^4.0.422",
+    "@remotion/cli": "^4.0.422",
+    "@remotion/renderer": "^4.0.422",
+    "@sparticuz/chromium": "^158.0.1",
+    "puppeteer-core": "^26.3.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.422",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@types/topojson-client": "^3.1.5",
+    "typescript": "^5.6.3"
+  },
+  "private": true
+}
