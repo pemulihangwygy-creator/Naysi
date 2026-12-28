@@ -107,6 +107,14 @@ def make_tones():
         x += g * np.sin(2 * np.pi * f0 * t) * np.exp(-t * 3.2) * (1 - np.exp(-t / 0.004))
     write_wav(f"{tmp}/ding.wav", t_peak(x) * 0.5); to_mp3(f"{tmp}/ding.wav", f"{ROOT}/public/sfx/ding.mp3")
 
+    # paper: page-turn rustle (bright crackle + soft body swell)
+    n = int(0.5 * SR); t = np.arange(n) / SR
+    noise = rng.normal(0, 1, n)
+    hp = noise - lowpass_simple(noise, 0.22)
+    env = (np.sin(np.pi * np.clip(t / 0.5, 0, 1)) ** 1.2) * (0.78 + 0.22 * np.sin(2 * np.pi * 6.5 * t))
+    x = hp * env + lowpass_simple(noise, 0.10) * env * 0.45
+    write_wav(f"{tmp}/paper.wav", t_peak(x) * 0.55); to_mp3(f"{tmp}/paper.wav", f"{ROOT}/public/sfx/paper.mp3")
+
 def make_music():
     """Soft editorial pluck+pad loop, 16s (Am7 Fmaj7 Cmaj7 Gadd9), designed to loop."""
     tmp = "/tmp/music.wav"

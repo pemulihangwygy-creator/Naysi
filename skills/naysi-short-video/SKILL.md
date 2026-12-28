@@ -18,13 +18,17 @@ Acuan gaya: video referensi user "Indonesia Lebih Lebar dari Amerika Serikat - N
   garis ganda hitam; subjudul Latin italic kelabu opsional.
 - Pelat peta biru pucat #A9C2CC-#BED3DB, bingkai dashed hitam-putih; daratan krem #EFE7D2;
   sorotan oranye terbakar; pelat di dalam lembar selalu 972px lebar (PLATE_W).
-- Elemen firma: graticule tipis, label lautan serif italic renggang, kompas rose, label kotak
+- Elemen firma: graticule tipis + tick tepi pelat, label lautan serif italic renggang, kompas rose
+  8 mata dua-warna (huruf "U"), caption pelat "Fig. I" italic di pojok, label daratan small-caps
+  serif di atas massa daratan besar, kertas bintik 2 skala + vignette + lipatan gradasi + hairline dalam,
+  ornamen belah ketupat pada garis judul & kicker.
   krem + leader line + dot, bar arsir diagonal, counter serif Playfair 900, stempel miring,
   skala bar benar (33 px/° ≈ 1.000 km untuk overlay), form "BALASAN" di penutup.
 - Caption bawah lembar: karaoke per kata (aktif amber #F6A21E glow, selesai putih krem,
   berikutnya abu #5A5E60), Plus Jakarta Sans 700.
 - Folio bawah: nomor lembar + nama topik kiri, 8 bar progres halaman kanan (aktif amber).
-- Motion: spring pop masuk bertahap mengikuti frasa VO (fraksi durasi segmen), draw-on outline,
+- Motion: label "tinta-cetak" (blur + naik halus, bukan pop modern) mengikuti frasa VO, draw-on outline,
+  transisi lembar page-rise + bunyi kertas, stempel menghentak.
   wipe warna, crossfade beat di dalam lembar. Semua sinkron narasi, tidak bergerak bebas.
 
 ## Narasi & audio (MP3 saja, JANGAN wav untuk VO)

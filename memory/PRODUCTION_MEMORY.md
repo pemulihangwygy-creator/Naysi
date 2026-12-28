@@ -63,6 +63,18 @@ Kalimantan 748.168 (#3) > Madagaskar 587.041 > Baffin 507.451.
   label tidak terpotong tepi pelat, tidak bertumpuk, panel bawah tidak kosong saat beat-nya bicara.
 - Helper lembar: lembarStartFrame(li)/lembarDur(li) di src/Video.tsx; komposisi = timeline - 30 frame.
 
+## Poles v3 (28 Des 2026) — upgrade dalam bahasa atlas yang sama
+- Kertas: tekstur bintik 2 skala + vignette tepi + lipatan gradasi realistis + hairline frame dalam.
+- Tipografi: kicker dapat garis hairline + belah ketupat; garis ganda judul diberi ornamen belah ketupat tengah.
+- Pelat: bayangan dalam (inset) untuk kedalaman ukiran, neatline ganda, tick tepi pada garis graticule.
+- Komponen baru di src/Video.tsx: CompassRose (rose angin 8 mata, huruf "U"), FigCaption ("Fig. I.." italic
+  di pojok pelat per lembar), LandLabel (nama daratan small-caps serif, mis. TIONGKOK, PRANCIS, IRLANDIA).
+- Motion "tinta-cetak": label kotak masuk dengan blur+naik halus (ink-in), BUKAN pop spring modern;
+  transisi antarlembar = lembar naik dari bawah (page-rise) + SFX kertas (sfx/paper.mp3, dari audio.py);
+  stempel menghentak (scale 1.5->1); kata karaoke aktif fontWeight 800.
+- Arsir bar dipertegas (pitch 11px). Mini peta laut gradasi vertikal.
+- Pelajaran: node_modules & /tmp bisa hilang antar-sesi -> `npm install` dulu; render.mjs ekstrak lib sendiri.
+
 ## Upload
 - Drive HANYA: video final MP4 + paket-youtube.txt (judul, deskripsi, hashtag, tag).
 - Ambil file referensi Drive HANYA via connector (download_file) — sandbox tidak bisa ke drive.google.com.
